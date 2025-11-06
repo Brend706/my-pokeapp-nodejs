@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokedex Node.js</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex flex-col items-center p-6">
+
+    <h1 class="text-4xl font-bold text-red-600 mb-6">Pokedex</h1>
+
+    <!-- Filtros de búsqueda -->
+    <div class="w-full flex flex-col md:flex-row justify-center items-center gap-4 mt-6 mb-12">
+        <input id="nameFilter" type="text" placeholder="Buscar por nombre" class="w-full border p-2 rounded-lg">
+        <input id="idFilter" type="number" placeholder="Buscar por ID" class="w-full border p-2 rounded-lg">
+        <select id="typeFilter" class="w-full border p-2 rounded-lg">
+            <option value="">Todos los tipos</option>
+            <option value="fire">🔥 Fuego </option>
+            <option value="water">💧 Agua</option>
+            <option value="grass">🌿 Planta</option>
+            <option value="electric">⚡ Eléctrico</option>
+            <option value="psychic">🔮 Psíquico</option>
+            <option value="rock">🪨 Roca</option>
+            <option value="ground">🌍 Tierra</option>
+            <option value="bug">🐛 Bicho</option>
+            <option value="ghost">👻 Fantasma</option>
+            <option value="dragon">🐉 Dragón</option>
+        </select>
+        <button id="searchBtn"
+            class="w-full bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">Buscar</button>
+        <button id="clearBtn"
+            class="w-full bg-gray-400 text-white px-4 py-2 rounded-lg hover:bg-gray-500">Limpiar</button>
+    </div>
+
+
+    <!-- Contenedor de tarjetas -->
+    <div id="pokemon-container"
+        class="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 w-full max-w-6xl">
+    </div>
+
+    <!-- Paginación Desktop -->
+    <div class="hidden md:flex justify-center mt-8 space-x-4">
+        <button id="first"
+            class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded disabled:opacity-50">Inicio</button>
+        <button id="prev"
+            class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded disabled:opacity-50">Anterior</button>
+        <button id="next"
+            class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded disabled:opacity-50">Siguiente</button>
+        <button id="last"
+            class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded disabled:opacity-50">Final</button>
+    </div>
+
+    <!-- Paginación Móvil -->
+    <div class="md:hidden flex justify-center mt-8 space-x-4">
+        <button id="first"
+            class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded disabled:opacity-50">Inicio</button>
+        <button id="prev" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded disabled:opacity-50">
+        </button>
+        <button id="next"
+            class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded disabled:opacity-50"></button>
+        <button id="last"
+            class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded disabled:opacity-50">Final</button>
+    </div>
+
+    <div id="modal-overlay" class="hidden fixed inset-0 bg-black bg-opacity-50 z-40"></div>
+    <!-- Modal para mostrar mas detalles de un Pokemon -->
+    <div id="pokemon-modal"
+        class="hidden fixed inset-0 bg-blue-500 bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-2xl shadow-2xl p-6 max-w-md w-full relative">
+            <button id="close-modal"
+                class="absolute top-2 right-2 bg-red-500 text-white rounded-full px-3 py-1 hover:bg-red-600">Cerrar</button>
+            <div class="text-center">
+                <h2 id="modal-name" class="text-2xl font-bold mb-2 capitalize"></h2>
+                <!-- <img id="modal-img" class="w-40 h-40 mx-auto mb-4 border" alt="Imagen del Pokémon"> -->
+                <!--SLide para mostrar varias imagenes del pokemon-->
+                <div class="flex justify-center">
+                    <div id="carousel"
+                        class="flex overflow-x-auto gap-2 p-2 max-w-[250px] snap-x snap-mandatory scroll-smooth rounded-xl bg-gray-50">                        
+                    </div>
+                </div>
+                <p><strong>ID:</strong> <span id="modal-id"></span></p>
+                <p><strong>Tipo:</strong> <span id="modal-tipo"></span></p>
+                <p><strong>EXP. </strong><span id="modal-exp"></span></p>
+                <p><strong>Altura en decímetros:</strong> <span id="modal-altura"></span></p>
+                <p><strong>Peso en hectogramos:</strong> <span id="modal-peso"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
